@@ -1,3 +1,10 @@
+import heroPanImg from '../assets/images/hero_sizzling_pan_1798608983225.jpg';
+import courtyardImg from '../assets/images/garden_courtyard_1798608983588.jpg';
+import interiorImg from '../assets/images/story_interior_1798608984165.jpg';
+import breakfastPlateImg from '../assets/images/menu_breakfast_plate_1798608984136.jpg';
+import snacksPlateImg from '../assets/images/menu_snacks_plate_1798608984089.jpg';
+import dinnerPlateImg from '../assets/images/menu_dinner_plate_1798608983834.jpg';
+
 export type DietType = 'veg' | 'non-veg';
 
 export type MenuCategoryId = 'breakfast' | 'snacks' | 'dinner';
@@ -59,12 +66,12 @@ export interface ReviewItem {
 }
 
 export const AANGAN_ASSETS = {
-  heroPan: '/src/assets/images/hero_sizzling_pan_1798608983225.jpg',
-  courtyard: '/src/assets/images/garden_courtyard_1798608983588.jpg',
-  interior: '/src/assets/images/story_interior_1798608984165.jpg',
-  breakfastPlate: '/src/assets/images/menu_breakfast_plate_1798608984136.jpg',
-  snacksPlate: '/src/assets/images/menu_snacks_plate_1798608984089.jpg',
-  dinnerPlate: '/src/assets/images/menu_dinner_plate_1798608983834.jpg',
+  heroPan: heroPanImg,
+  courtyard: courtyardImg,
+  interior: interiorImg,
+  breakfastPlate: breakfastPlateImg,
+  snacksPlate: snacksPlateImg,
+  dinnerPlate: dinnerPlateImg,
 } as const;
 
 export const AANGAN_CONTACT = {

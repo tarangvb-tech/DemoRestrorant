@@ -26,9 +26,9 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-[#161616]/95 backdrop-blur-md border-b border-white/10'
+          ? 'bg-[#161616] border-b border-white/10'
           : 'bg-gradient-to-b from-[#161616]/90 via-[#161616]/55 to-transparent'
       }`}
     >

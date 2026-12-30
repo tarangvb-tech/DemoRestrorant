@@ -45,13 +45,11 @@
 .plate-blend-mask {
   -webkit-mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.85) 57%, transparent 72%);
   mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.85) 57%, transparent 72%);
-  filter: brightness(0.96) contrast(1.06);
 }
 
 .hero-pan-mask {
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 46%, rgba(0, 0, 0, 0.88) 56%, rgba(0, 0, 0, 0.28) 67%, transparent 74%);
   mask-image: radial-gradient(circle at 50% 50%, #000 46%, rgba(0, 0, 0, 0.88) 56%, rgba(0, 0, 0, 0.28) 67%, transparent 74%);
-  filter: brightness(0.93) contrast(1.1) saturate(1.04);
 }
 
 /* Subtle organic ambient spice-speck texture behind sections like the reference film */
@@ -134,10 +132,9 @@
 /* Scroll reveal animation using compositor-only transform + opacity */
 .reveal-base {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-visible {

@@ -8,10 +8,14 @@ export function HeroSection() {
       id="home"
       className="relative min-h-[min(100svh,880px)] w-full overflow-hidden bg-[#161616] pt-24 pb-14 md:pt-28 md:pb-16 flex items-center"
     >
-      {/* Subtle radial spotlight behind the skillet */}
+      {/* Subtle radial spotlight behind the skillet (no blur filter cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-8%] top-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full bg-[#c0b153]/[0.05] blur-[120px]"
+        className="pointer-events-none absolute right-[-6%] top-1/2 -translate-y-1/2 h-[640px] w-[640px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(192,177,83,0.065) 0%, rgba(192,177,83,0) 68%)',
+        }}
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1220px] grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 md:gap-8 md:px-10">
