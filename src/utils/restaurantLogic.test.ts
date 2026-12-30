@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   computeCloudTransform,
+  filterDishesByDiet,
   formatRupees,
   getNextReviewIndex,
   validateEmailSignup,
@@ -74,4 +75,21 @@ test('getNextReviewIndex clamps strictly within carousel bounds', () => {
   assert.equal(getNextReviewIndex(1, 'next', 4, 2), 2);
   assert.equal(getNextReviewIndex(2, 'next', 4, 2), 2);
   assert.equal(getNextReviewIndex(2, 'prev', 4, 2), 1);
+});
+
+test('filterDishesByDiet filters dishes accurately by diet choice', () => {
+  const sample = [
+    { id: '1', diet: 'veg' as const },
+    { id: '2', diet: 'non-veg' as const },
+    { id: '3', diet: 'veg' as const },
+  ];
+  assert.equal(filterDishesByDiet(sample, 'all').length, 3);
+  assert.deepEqual(
+    filterDishesByDiet(sample, 'veg').map((d) => d.id),
+    ['1', '3']
+  );
+  assert.deepEqual(
+    filterDishesByDiet(sample, 'non-veg').map((d) => d.id),
+    ['2']
+  );
 });

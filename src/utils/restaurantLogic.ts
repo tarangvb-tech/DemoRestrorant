@@ -126,3 +126,11 @@ export function getNextReviewIndex(
   }
   return Math.max(0, current - 1);
 }
+
+export function filterDishesByDiet<T extends { diet: 'veg' | 'non-veg' }>(
+  dishes: T[],
+  dietFilter: 'all' | 'veg' | 'non-veg'
+): T[] {
+  if (dietFilter === 'all') return dishes;
+  return dishes.filter((dish) => dish.diet === dietFilter);
+}
