@@ -1,0 +1,6 @@
+{
+  "name": "Aangan",
+  "description": "A courtyard dining demo website for Aangan restaurant featuring seasonal menus, events, sample reviews, and demo table booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

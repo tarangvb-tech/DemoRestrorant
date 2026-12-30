@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #161616;
+  --color-surface: #1d1c18;
+  --color-surface-elevated: #23211c;
+  --color-olive: #c0b153;
+  --color-olive-bright: #d6c86b;
+  --color-olive-deep: #8b7f36;
+  --color-ink: #f5f4ef;
+  --color-ink-muted: #b8b5aa;
+  --font-serif: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #161616;
+    color: #f5f4ef;
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #161616;
+    color: #f5f4ef;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    letter-spacing: 0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c0b153;
+    outline-offset: 3px;
+  }
+}
+
+/* Soft radial vignette mask so dark-studio dishes blend seamlessly into #161616 */
+.plate-blend-mask {
+  -webkit-mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.85) 57%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.85) 57%, transparent 72%);
+  filter: brightness(0.96) contrast(1.06);
+}
+
+.hero-pan-mask {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 46%, rgba(0, 0, 0, 0.88) 56%, rgba(0, 0, 0, 0.28) 67%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 46%, rgba(0, 0, 0, 0.88) 56%, rgba(0, 0, 0, 0.28) 67%, transparent 74%);
+  filter: brightness(0.93) contrast(1.1) saturate(1.04);
+}
+
+/* Subtle organic ambient spice-speck texture behind sections like the reference film */
+.spice-dust-bg {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(192, 177, 83, 0.08) 1px, transparent 1px);
+  background-size: 96px 96px, 140px 140px;
+  background-position: 0 0, 48px 54px;
+}
+
+/* Thin outlined button faithful to the reference aesthetic */
+.btn-outline-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 244, 239, 0.45);
+  background-color: transparent;
+  color: #f5f4ef;
+  font-family: "Cairo", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline-editorial:hover {
+  border-color: #c0b153;
+  background-color: rgba(192, 177, 83, 0.14);
+  color: #ffffff;
+}
+
+.btn-outline-editorial:active {
+  transform: scale(0.98);
+}
+
+/* Olive-tinted dark surface strip from Our Story section */
+.story-strip-surface {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 29, 24, 0.94) 0%,
+    rgba(56, 51, 30, 0.72) 50%,
+    rgba(28, 27, 23, 0.94) 100%
+  );
+  border-top: 1px solid rgba(192, 177, 83, 0.22);
+  border-bottom: 1px solid rgba(192, 177, 83, 0.12);
+}
+
+/* Subtle idle drift on clouds */
+@keyframes cloudDriftLeft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, -6px, 0);
+  }
+}
+
+@keyframes cloudDriftRight {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, 5px, 0);
+  }
+}
+
+.cloud-drift-a {
+  animation: cloudDriftLeft 9s ease-in-out infinite;
+}
+
+.cloud-drift-b {
+  animation: cloudDriftRight 11s ease-in-out infinite;
+}
+
+/* Scroll reveal animation using compositor-only transform + opacity */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cloud-drift-a,
+  .cloud-drift-b {
+    animation: none;
+  }
+}
+
+/* Native date/time inputs styled for dark canvas */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.25) hue-rotate(15deg);
+  cursor: pointer;
+}
